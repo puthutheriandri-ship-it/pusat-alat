@@ -54,7 +54,7 @@ footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750
 <div class="tool" data-name="kompres foto" onclick="belumAda('Kompres Foto')"><div class="ico">🖼️</div><h4>Kompres Foto</h4><p>Kecilkan ukuran file gambar.</p></div>
 <div class="tool" data-name="ubah ukuran foto" onclick="belumAda('Ubah Ukuran Foto')"><div class="ico">📐</div><h4>Ubah Ukuran Foto</h4><p>Atur dimensi gambar dengan mudah.</p></div>
 <div class="tool" data-name="konversi gambar" onclick="belumAda('Konversi Gambar')"><div class="ico">🔄</div><h4>Konversi Gambar</h4><p>Ubah format gambar digital.</p></div>
-<div class="tool" data-name="kalkulator" onclick="belumAda('Kalkulator')"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
+<div class="tool" data-name="kalkulator" onclick="bukaKalkulator()"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
 <div class="tool" data-name="penghitung kata" onclick="bukaKata()"><div class="ico">📝</div><h4>Penghitung Kata</h4><p>Hitung kata dan karakter teks.</p></div>
 <div class="tool" data-name="qr code" onclick="belumAda('Pembuat QR Code')"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
 <div class="tool" data-name="konversi satuan" onclick="belumAda('Konversi Satuan')"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
@@ -109,6 +109,11 @@ function bukaKata(){
 document.getElementById('wordPanel').style.display='block';
 document.getElementById('wordPanel').scrollIntoView({behavior:'smooth'});
 }
+
+  function bukaKalkulator(){
+document.getElementById('calcPanel').style.display='block';
+document.getElementById('calcPanel').scrollIntoView({behavior:'smooth'});
+  }
 function hitung(){
 const t=document.getElementById('wordText').value;
 const kata=t.trim()?t.trim().split(/\s+/).length:0;
