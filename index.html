@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1424">
+<title>Pusat Alat - Alat Digital Gratis</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1424;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:20px;background:#111e32;border-bottom:1px solid #263750;display:flex;align-items:center;gap:12px}
+.logo{background:#2563eb;padding:12px;border-radius:12px;font-size:23px}
+header h2{margin:0;font-size:21px}
+header small{color:#94a3b8}
+main{max-width:850px;margin:auto;padding:24px 18px}
+.hero{text-align:center;padding:30px 5px}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#a6b6ca;line-height:1.6}
+.search{width:100%;padding:16px;border-radius:12px;border:1px solid #334b6b;background:#17263b;color:white;font-size:16px;margin:18px 0 25px}
+h3{font-size:19px;margin-bottom:16px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.tool{background:#17263b;border:1px solid #293d58;border-radius:15px;padding:19px 14px}
+.tool .ico{font-size:29px}
+.tool h4{margin:13px 0 7px;font-size:15px}
+.tool p{margin:0;color:#9aabc1;font-size:12px;line-height:1.5}
+.ad{background:#17263b;border:1px dashed #526783;padding:24px;text-align:center;border-radius:12px;color:#93a4ba;margin:25px 0;font-size:12px}
+footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750;font-size:12px}
+@media(min-width:650px){.tools{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🛠️</div>
+<div><h2>PUSAT ALAT</h2><small>Semua alat digital dalam satu tempat</small></div>
+</header>
+<main>
+<section class="hero">
+<h1>Semua Alat, <span>Satu Tempat.</span></h1>
+<p>Gunakan berbagai alat digital gratis, praktis, dan mudah digunakan kapan saja.</p>
+</section>
+<input class="search" id="search" placeholder="🔍 Cari alat yang kamu butuhkan..." oninput="cariAlat()">
+<h3>🧰 Semua Alat Gratis</h3>
+<div class="tools">
+<div class="tool" data-name="kompres foto"><div class="ico">🖼️</div><h4>Kompres Foto</h4><p>Kecilkan ukuran file gambar.</p></div>
+<div class="tool" data-name="ubah ukuran foto"><div class="ico">📐</div><h4>Ubah Ukuran Foto</h4><p>Atur dimensi gambar dengan mudah.</p></div>
+<div class="tool" data-name="konversi gambar"><div class="ico">🔄</div><h4>Konversi Gambar</h4><p>Ubah format gambar digital.</p></div>
+<div class="tool" data-name="kalkulator"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
+<div class="tool" data-name="penghitung kata"><div class="ico">📝</div><h4>Penghitung Kata</h4><p>Hitung kata dan karakter teks.</p></div>
+<div class="tool" data-name="qr code"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
+<div class="tool" data-name="konversi satuan"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
+<div class="tool" data-name="alat pdf"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
+</div>
+<div class="ad">AREA IKLAN<br>Ruang iklan website</div>
+</main>
+<footer>© 2026 PUSAT ALAT<br>Alat Digital Gratis untuk Semua.</footer>
+<script>
+function cariAlat(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool').forEach(el=>{
+el.style.display=el.dataset.name.includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+  </html>
