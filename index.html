@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1424">
 <title>Pusat Alat - Alat Digital Gratis</title>
 <style>
@@ -17,15 +17,24 @@ main{max-width:850px;margin:auto;padding:24px 18px}
 .hero h1{font-size:32px;margin:0 0 12px}
 .hero h1 span{color:#60a5fa}
 .hero p{color:#a6b6ca;line-height:1.6}
-.search{width:100%;padding:16px;border-radius:12px;border:1px solid #334b6b;background:#17263b;color:white;font-size:16px;margin:18px 0 25px}
+.search,textarea{width:100%;padding:15px;border-radius:12px;border:1px solid #334b6b;background:#17263b;color:white;font-size:16px;margin:18px 0;outline:none}
 h3{font-size:19px;margin-bottom:16px}
 .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.tool{background:#17263b;border:1px solid #293d58;border-radius:15px;padding:19px 14px}
+.tool{background:#17263b;border:1px solid #293d58;border-radius:15px;padding:19px 14px;cursor:pointer}
+.tool:active{transform:scale(.98)}
 .tool .ico{font-size:29px}
 .tool h4{margin:13px 0 7px;font-size:15px}
 .tool p{margin:0;color:#9aabc1;font-size:12px;line-height:1.5}
 .ad{background:#17263b;border:1px dashed #526783;padding:24px;text-align:center;border-radius:12px;color:#93a4ba;margin:25px 0;font-size:12px}
 footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750;font-size:12px}
+.panel{display:none;background:#17263b;border:1px solid #334b6b;border-radius:15px;padding:18px;margin-top:22px}
+.panel textarea{height:180px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#0b1424;border-radius:10px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#60a5fa}
+.stat span{font-size:11px;color:#a6b6ca}
+.btn{background:#2563eb;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:14px;cursor:pointer}
+.btn2{background:#334155;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:14px;margin-left:6px}
 @media(min-width:650px){.tools{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -41,26 +50,66 @@ footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750
 </section>
 <input class="search" id="search" placeholder="🔍 Cari alat yang kamu butuhkan..." oninput="cariAlat()">
 <h3>🧰 Semua Alat Gratis</h3>
-<div class="tools">
-<div class="tool" data-name="kompres foto"><div class="ico">🖼️</div><h4>Kompres Foto</h4><p>Kecilkan ukuran file gambar.</p></div>
-<div class="tool" data-name="ubah ukuran foto"><div class="ico">📐</div><h4>Ubah Ukuran Foto</h4><p>Atur dimensi gambar dengan mudah.</p></div>
-<div class="tool" data-name="konversi gambar"><div class="ico">🔄</div><h4>Konversi Gambar</h4><p>Ubah format gambar digital.</p></div>
-<div class="tool" data-name="kalkulator"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
-<div class="tool" data-name="penghitung kata"><div class="ico">📝</div><h4>Penghitung Kata</h4><p>Hitung kata dan karakter teks.</p></div>
-<div class="tool" data-name="qr code"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
-<div class="tool" data-name="konversi satuan"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
-<div class="tool" data-name="alat pdf"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
+<div class="tools" id="tools">
+<div class="tool" data-name="kompres foto" onclick="belumAda('Kompres Foto')"><div class="ico">🖼️</div><h4>Kompres Foto</h4><p>Kecilkan ukuran file gambar.</p></div>
+<div class="tool" data-name="ubah ukuran foto" onclick="belumAda('Ubah Ukuran Foto')"><div class="ico">📐</div><h4>Ubah Ukuran Foto</h4><p>Atur dimensi gambar dengan mudah.</p></div>
+<div class="tool" data-name="konversi gambar" onclick="belumAda('Konversi Gambar')"><div class="ico">🔄</div><h4>Konversi Gambar</h4><p>Ubah format gambar digital.</p></div>
+<div class="tool" data-name="kalkulator" onclick="belumAda('Kalkulator')"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
+<div class="tool" data-name="penghitung kata" onclick="bukaKata()"><div class="ico">📝</div><h4>Penghitung Kata</h4><p>Hitung kata dan karakter teks.</p></div>
+<div class="tool" data-name="qr code" onclick="belumAda('Pembuat QR Code')"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
+<div class="tool" data-name="konversi satuan" onclick="belumAda('Konversi Satuan')"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
+<div class="tool" data-name="alat pdf" onclick="belumAda('Alat PDF')"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
 </div>
+<section class="panel" id="wordPanel">
+<h3>📝 Penghitung Kata</h3>
+<p style="color:#a6b6ca">Masukkan atau tempel teks di bawah ini.</p>
+<textarea id="wordText" placeholder="Mulai ketik atau tempel teks di sini..." oninput="hitung()"></textarea>
+<div class="stats">
+<div class="stat"><strong id="words">0</strong><span>Kata</span></div>
+<div class="stat"><strong id="chars">0</strong><span>Karakter</span></div>
+<div class="stat"><strong id="charsNoSpace">0</strong><span>Tanpa spasi</span></div>
+</div>
+<p style="color:#a6b6ca;font-size:13px" id="sentences">Jumlah kalimat: 0</p>
+<button class="btn" onclick="salinTeks()">Salin teks</button>
+<button class="btn2" onclick="hapusTeks()">Hapus</button>
+</section>
 <div class="ad">AREA IKLAN<br>Ruang iklan website</div>
 </main>
 <footer>© 2026 PUSAT ALAT<br>Alat Digital Gratis untuk Semua.</footer>
 <script>
 function cariAlat(){
-let q=document.getElementById('search').value.toLowerCase();
+const q=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.tool').forEach(el=>{
 el.style.display=el.dataset.name.includes(q)?'block':'none';
 });
 }
+function bukaKata(){
+document.getElementById('wordPanel').style.display='block';
+document.getElementById('wordPanel').scrollIntoView({behavior:'smooth'});
+}
+function hitung(){
+const t=document.getElementById('wordText').value;
+const kata=t.trim()?t.trim().split(/\s+/).length:0;
+const kalimat=t.trim()?t.trim().split(/[.!?]+/).filter(x=>x.trim()).length:0;
+document.getElementById('words').textContent=kata;
+document.getElementById('chars').textContent=t.length;
+document.getElementById('charsNoSpace').textContent=t.replace(/\s/g,'').length;
+document.getElementById('sentences').textContent='Jumlah kalimat: '+kalimat;
+}
+function hapusTeks(){
+document.getElementById('wordText').value='';
+hitung();
+}
+function salinTeks(){
+const t=document.getElementById('wordText');
+if(!t.value){alert('Belum ada teks untuk disalin.');return;}
+t.select();
+document.execCommand('copy');
+alert('Teks berhasil disalin!');
+}
+function belumAda(n){
+alert(n+' sedang dalam tahap pengembangan. Nantikan segera!');
+}
 </script>
 </body>
-  </html>
+</html>
