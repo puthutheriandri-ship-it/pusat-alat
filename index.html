@@ -59,7 +59,29 @@ footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750
 <div class="tool" data-name="qr code" onclick="belumAda('Pembuat QR Code')"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
 <div class="tool" data-name="konversi satuan" onclick="belumAda('Konversi Satuan')"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
 <div class="tool" data-name="alat pdf" onclick="belumAda('Alat PDF')"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
+</div><section class="panel" id="calcPanel">
+<h3>🧮 Kalkulator</h3>
+<input id="calcDisplay" value="0" readonly style="width:100%;padding:16px;font-size:26px;text-align:right;margin-bottom:12px;background:#0b1424;color:white;border:1px solid #334b6b;border-radius:10px">
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+<button class="btn2" onclick="calcClear()">C</button>
+<button class="btn2" onclick="calcPress('/')">÷</button>
+<button class="btn2" onclick="calcPress('*')">×</button>
+<button class="btn2" onclick="calcPress('-')">−</button>
+<button class="btn2" onclick="calcPress('7')">7</button>
+<button class="btn2" onclick="calcPress('8')">8</button>
+<button class="btn2" onclick="calcPress('9')">9</button>
+<button class="btn2" onclick="calcPress('+')">+</button>
+<button class="btn2" onclick="calcPress('4')">4</button>
+<button class="btn2" onclick="calcPress('5')">5</button>
+<button class="btn2" onclick="calcPress('6')">6</button>
+<button class="btn2" onclick="calcPress('.')">.</button>
+<button class="btn2" onclick="calcPress('1')">1</button>
+<button class="btn2" onclick="calcPress('2')">2</button>
+<button class="btn2" onclick="calcPress('3')">3</button>
+<button class="btn2" onclick="calcEquals()">=</button>
+<button class="btn2" onclick="calcPress('0')" style="grid-column:span 4">0</button>
 </div>
+</section>
 <section class="panel" id="wordPanel">
 <h3>📝 Penghitung Kata</h3>
 <p style="color:#a6b6ca">Masukkan atau tempel teks di bawah ini.</p>
@@ -110,6 +132,39 @@ alert('Teks berhasil disalin!');
 function belumAda(n){
 alert(n+' sedang dalam tahap pengembangan. Nantikan segera!');
 }
+  let calcValue='0';
+let calcNew=true;
+
+function calcPress(v){
+  if(calcNew && /[0-9.]/.test(v)){
+    calcValue=v;
+    calcNew=false;
+  }else{
+    calcValue+=v;
+  }
+  document.getElementById('calcDisplay').value=calcValue;
+}
+
+function calcClear(){
+  calcValue='0';
+  calcNew=true;
+  document.getElementById('calcDisplay').value='0';
+}
+
+function calcEquals(){
+  try{
+    if(!/^[0-9+*/.() -]+$/.test(calcValue)) throw Error();
+    let result=Function('"use strict";return ('+calcValue+')')();
+    if(!Number.isFinite(result)) throw Error();
+    calcValue=String(Number(result.toFixed(8)));
+    document.getElementById('calcDisplay').value=calcValue;
+    calcNew=true;
+  }catch(e){
+    document.getElementById('calcDisplay').value='Error';
+    calcValue='0';
+    calcNew=true;
+  }
+                        }
 </script>
 </body>
 </html>
