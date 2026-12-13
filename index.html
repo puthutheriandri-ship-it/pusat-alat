@@ -59,7 +59,7 @@ footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750
 <div class="tool" data-name="qr code" onclick="belumAda('Pembuat QR Code')"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
 <div class="tool" data-name="konversi satuan" onclick="belumAda('Konversi Satuan')"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
 <div class="tool" data-name="alat pdf" onclick="belumAda('Alat PDF')"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
-<div class="tool" data-name="pengunduh facebook reels" onclick="belumAda('Pengunduh Facebook Reels')">
+<div class="tool" data-name="pengunduh facebook reels" onclick="bukaFacebook()">
 <div class="ico">📥</div>
 <h4>Pengunduh Facebook Reels</h4>
 <p>Unduh video Facebook Reels dengan mudah.</p>
@@ -100,7 +100,16 @@ footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750
 <button class="btn" onclick="salinTeks()">Salin teks</button>
 <button class="btn2" onclick="hapusTeks()">Hapus</button>
 </section>
-<div class="ad">AREA IKLAN<br>Ruang iklan website</div>
+
+<section class="panel" id="facebookPanel">
+<h3>📥 Pengunduh Facebook Reels</h3>
+<p>Tempelkan tautan Facebook Reels di bawah ini.</p>
+<input id="facebookUrl" placeholder="Tempel link Facebook Reels">
+<button class="btn" onclick="cekLinkFacebook()">Periksa Tautan</button>
+<p id="facebookStatus"></p>
+</section>
+
+  <div class="ad">AREA IKLAN<br>Ruang iklan website</div>
 </main>
 <footer>© 2026 PUSAT ALAT<br>Alat Digital Gratis untuk Semua.</footer>
 <script>
@@ -175,6 +184,29 @@ function calcEquals(){
     calcNew=true;
   }
                         }
+function bukaFacebook(){
+  const panel = document.getElementById('facebookPanel');
+  panel.style.display = 'block';
+  panel.scrollIntoView({behavior:'smooth'});
+  }
+
+function cekLinkFacebook(){
+  const url = document.getElementById('facebookUrl').value.trim();
+  const status = document.getElementById('facebookStatus');
+
+  if(!url){
+    status.textContent = 'Tempel tautan Facebook Reels terlebih dahulu.';
+    return;
+  }
+
+  if(!/^https?:\/\/(www\.|m\.|web\.)?facebook\.com\/|^https?:\/\/fb\.watch\//i.test(url)){
+    status.textContent = 'Tautan Facebook belum dikenali.';
+    return;
+  }
+
+  status.textContent = 'Tautan Facebook terdeteksi. Sistem pengunduhan belum diaktifkan.';
+}
+
 </script>
 </body>
 </html>
