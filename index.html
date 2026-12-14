@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1424;--card:#13213a;--card2:#0e1a2f;--line:#25395a;--ink:#eef3fa;--muted:#9fb0c7;--blue:#3b82f6;--blue2:#60a5fa;color-scheme:dark}
+:root{--bg:#0b1424;--card:rgba(19,33,58,.82);--card2:#0e1a2f;--line:#25395a;--ink:#eef3fa;--muted:#9fb0c7;--blue:#3b82f6;--blue2:#60a5fa;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;
@@ -69,11 +69,18 @@ textarea{height:170px;resize:vertical}
 footer{text-align:center;color:var(--muted);padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:13px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#e8eefc;color:#0b1424;font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;bottom:-25vmax;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+background:radial-gradient(circle at 35% 35%,hsl(var(--h) 95% 72% / .6),hsl(var(--h) 90% 55% / .16) 55%,transparent 70%);
+animation:naik var(--d) linear var(--w) infinite}
+@keyframes naik{0%{transform:translate(0,0) scale(.8);opacity:0}12%{opacity:.9}50%{transform:translate(36px,-65vh) scale(1)}88%{opacity:.7}100%{transform:translate(-24px,-135vh) scale(1.15);opacity:0}}
+.tool,.panel{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(min-width:720px){.tools{grid-template-columns:repeat(4,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bg{display:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i style="--x:5%;--s:130px;--h:215;--d:26s;--w:-3s"></i><i style="--x:20%;--s:80px;--h:190;--d:20s;--w:-12s"></i><i style="--x:38%;--s:170px;--h:260;--d:34s;--w:-20s"></i><i style="--x:55%;--s:100px;--h:200;--d:24s;--w:-8s"></i><i style="--x:70%;--s:150px;--h:235;--d:30s;--w:-16s"></i><i style="--x:84%;--s:90px;--h:170;--d:22s;--w:-5s"></i><i style="--x:92%;--s:120px;--h:280;--d:28s;--w:-22s"></i><i style="--x:12%;--s:200px;--h:250;--d:40s;--w:-30s"></i></div>
 <header>
   <div class="logo">🛠️</div>
   <div><b>PUSAT ALAT</b><small>Semua alat digital dalam satu tempat</small></div>
