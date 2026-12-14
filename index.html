@@ -2,211 +2,269 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1424">
+<meta name="description" content="Pusat Alat: kumpulan alat digital gratis, praktis, dan mudah digunakan.">
 <title>Pusat Alat - Alat Digital Gratis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0b1424;--card:#13213a;--card2:#0e1a2f;--line:#25395a;--ink:#eef3fa;--muted:#9fb0c7;--blue:#3b82f6;--blue2:#60a5fa;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1424;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:20px;background:#111e32;border-bottom:1px solid #263750;display:flex;align-items:center;gap:12px}
-.logo{background:#2563eb;padding:12px;border-radius:12px;font-size:23px}
-header h2{margin:0;font-size:21px}
-header small{color:#94a3b8}
-main{max-width:850px;margin:auto;padding:24px 18px}
-.hero{text-align:center;padding:30px 5px}
-.hero h1{font-size:32px;margin:0 0 12px}
-.hero h1 span{color:#60a5fa}
-.hero p{color:#a6b6ca;line-height:1.6}
-.search,textarea{width:100%;padding:15px;border-radius:12px;border:1px solid #334b6b;background:#17263b;color:white;font-size:16px;margin:18px 0;outline:none}
-h3{font-size:19px;margin-bottom:16px}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.tool{background:#17263b;border:1px solid #293d58;border-radius:15px;padding:19px 14px;cursor:pointer}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;
+background-image:radial-gradient(60rem 30rem at 50% -10rem,rgba(59,130,246,.22),transparent 70%)}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(11,20,36,.82);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:21px;background:linear-gradient(135deg,#2563eb,#60a5fa)}
+header b{display:block;font-size:17px;letter-spacing:.06em}
+header small{color:var(--muted);font-size:12px}
+main{max-width:880px;margin:0 auto;padding:8px 18px 32px}
+.hero{text-align:center;padding:44px 4px 26px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--blue2);border:1px solid var(--line);background:var(--card2);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#60a5fa,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:34rem;margin:0 auto}
+.search{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;outline:none;margin:8px 0 26px}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+h2{font-size:18px;margin:0 0 14px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tool{--h:215;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;transition:transform .15s,border-color .15s}
+.tool:hover{border-color:hsl(var(--h) 80% 60%);transform:translateY(-2px)}
 .tool:active{transform:scale(.98)}
-.tool .ico{font-size:29px}
-.tool h4{margin:13px 0 7px;font-size:15px}
-.tool p{margin:0;color:#9aabc1;font-size:12px;line-height:1.5}
-.ad{background:#17263b;border:1px dashed #526783;padding:24px;text-align:center;border-radius:12px;color:#93a4ba;margin:25px 0;font-size:12px}
-footer{text-align:center;color:#8293aa;padding:25px;border-top:1px solid #263750;font-size:12px}
-.panel{display:none;background:#17263b;border:1px solid #334b6b;border-radius:15px;padding:18px;margin-top:22px}
-.panel textarea{height:180px;resize:vertical}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#0b1424;border-radius:10px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:23px;color:#60a5fa}
-.stat span{font-size:11px;color:#a6b6ca}
-.btn{background:#2563eb;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:14px;cursor:pointer}
-.btn2{background:#334155;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:14px;margin-left:6px}
-@media(min-width:650px){.tools{grid-template-columns:repeat(3,1fr)}}
+.ico{width:48px;height:48px;display:grid;place-items:center;font-size:24px;border-radius:14px;background:hsl(var(--h) 70% 55% / .18);margin-bottom:14px}
+.tool b{display:block;font-size:15px;margin-bottom:4px}
+.tool span{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:26px;scroll-margin-top:84px}
+.panel[hidden]{display:none}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.phead h2{margin:0}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;outline:none}
+textarea{height:170px;resize:vertical}
+.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:0;border-radius:11px;padding:12px 18px;background:var(--blue);color:#fff}
+.btn.alt{background:#27395a}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--blue2)}
+.stat span{font-size:12px;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.calc-d{width:100%;padding:16px;font-size:30px;text-align:right;margin-bottom:12px;font-variant-numeric:tabular-nums;font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:54px;gap:9px}
+.keys button{font:inherit;font-size:19px;font-weight:500;border:0;border-radius:13px;background:#27395a;color:var(--ink);cursor:pointer}
+.keys button:active{filter:brightness(1.25)}
+.keys .op{background:#1e3a6e;color:var(--blue2)}
+.keys .eq{background:var(--blue);color:#fff;grid-row:span 2;grid-column:4}
+.keys .z{grid-column:span 2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{background:var(--card2);border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.out strong{font-size:26px;color:var(--blue2);word-break:break-all}
+.out small{display:block;color:var(--muted);margin-top:4px}
+#fHasil{margin-top:16px}
+#fHasil img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto 12px}
+#fDl{display:inline-block;text-decoration:none}
+footer{text-align:center;color:var(--muted);padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#e8eefc;color:#0b1424;font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:720px){.tools{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🛠️</div>
-<div><h2>PUSAT ALAT</h2><small>Semua alat digital dalam satu tempat</small></div>
+  <div class="logo">🛠️</div>
+  <div><b>PUSAT ALAT</b><small>Semua alat digital dalam satu tempat</small></div>
 </header>
+
 <main>
-<section class="hero">
-<h1>Semua Alat, <span>Satu Tempat.</span></h1>
-<p>Gunakan berbagai alat digital gratis, praktis, dan mudah digunakan kapan saja.</p>
-</section>
-<input class="search" id="search" placeholder="🔍 Cari alat yang kamu butuhkan..." oninput="cariAlat()">
-<h3>🧰 Semua Alat Gratis</h3>
-<div class="tools" id="tools">
-<div class="tool" data-name="kompres foto" onclick="belumAda('Kompres Foto')"><div class="ico">🖼️</div><h4>Kompres Foto</h4><p>Kecilkan ukuran file gambar.</p></div>
-<div class="tool" data-name="ubah ukuran foto" onclick="belumAda('Ubah Ukuran Foto')"><div class="ico">📐</div><h4>Ubah Ukuran Foto</h4><p>Atur dimensi gambar dengan mudah.</p></div>
-<div class="tool" data-name="konversi gambar" onclick="belumAda('Konversi Gambar')"><div class="ico">🔄</div><h4>Konversi Gambar</h4><p>Ubah format gambar digital.</p></div>
-<div class="tool" data-name="kalkulator" onclick="bukaKalkulator()"><div class="ico">🧮</div><h4>Kalkulator</h4><p>Hitung angka dengan praktis.</p></div>
-<div class="tool" data-name="penghitung kata" onclick="bukaKata()"><div class="ico">📝</div><h4>Penghitung Kata</h4><p>Hitung kata dan karakter teks.</p></div>
-<div class="tool" data-name="qr code" onclick="belumAda('Pembuat QR Code')"><div class="ico">▦</div><h4>Pembuat QR Code</h4><p>Buat kode QR dengan mudah.</p></div>
-<div class="tool" data-name="konversi satuan" onclick="belumAda('Konversi Satuan')"><div class="ico">📏</div><h4>Konversi Satuan</h4><p>Konversi ukuran dan satuan.</p></div>
-<div class="tool" data-name="alat pdf" onclick="belumAda('Alat PDF')"><div class="ico">📄</div><h4>Alat PDF</h4><p>Berbagai kebutuhan dokumen PDF.</p></div>
-<div class="tool" data-name="pengunduh facebook reels" onclick="bukaFacebook()">
-<div class="ico">📥</div>
-<h4>Pengunduh Facebook Reels</h4>
-<p>Unduh video Facebook Reels dengan mudah.</p>
-</div>
-</div><section class="panel" id="calcPanel">
-<h3>🧮 Kalkulator</h3>
-<input id="calcDisplay" value="0" readonly style="width:100%;padding:16px;font-size:26px;text-align:right;margin-bottom:12px;background:#0b1424;color:white;border:1px solid #334b6b;border-radius:10px">
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-<button class="btn2" onclick="calcClear()">C</button>
-<button class="btn2" onclick="calcPress('/')">÷</button>
-<button class="btn2" onclick="calcPress('*')">×</button>
-<button class="btn2" onclick="calcPress('-')">−</button>
-<button class="btn2" onclick="calcPress('7')">7</button>
-<button class="btn2" onclick="calcPress('8')">8</button>
-<button class="btn2" onclick="calcPress('9')">9</button>
-<button class="btn2" onclick="calcPress('+')">+</button>
-<button class="btn2" onclick="calcPress('4')">4</button>
-<button class="btn2" onclick="calcPress('5')">5</button>
-<button class="btn2" onclick="calcPress('6')">6</button>
-<button class="btn2" onclick="calcPress('.')">.</button>
-<button class="btn2" onclick="calcPress('1')">1</button>
-<button class="btn2" onclick="calcPress('2')">2</button>
-<button class="btn2" onclick="calcPress('3')">3</button>
-<button class="btn2" onclick="calcEquals()">=</button>
-<button class="btn2" onclick="calcPress('0')" style="grid-column:span 4">0</button>
-</div>
-</section>
-<section class="panel" id="wordPanel">
-<h3>📝 Penghitung Kata</h3>
-<p style="color:#a6b6ca">Masukkan atau tempel teks di bawah ini.</p>
-<textarea id="wordText" placeholder="Mulai ketik atau tempel teks di sini..." oninput="hitung()"></textarea>
-<div class="stats">
-<div class="stat"><strong id="words">0</strong><span>Kata</span></div>
-<div class="stat"><strong id="chars">0</strong><span>Karakter</span></div>
-<div class="stat"><strong id="charsNoSpace">0</strong><span>Tanpa spasi</span></div>
-</div>
-<p style="color:#a6b6ca;font-size:13px" id="sentences">Jumlah kalimat: 0</p>
-<button class="btn" onclick="salinTeks()">Salin teks</button>
-<button class="btn2" onclick="hapusTeks()">Hapus</button>
-</section>
+  <section class="hero">
+    <div class="badge">Gratis · Tanpa daftar · Jalan di browser</div>
+    <h1>Semua Alat, <span>Satu Tempat.</span></h1>
+    <p>Gunakan berbagai alat digital yang praktis dan mudah kapan saja. Data kamu tidak dikirim ke mana pun.</p>
+  </section>
 
-<section class="panel" id="facebookPanel">
-<h3>📥 Pengunduh Facebook Reels</h3>
-<p>Tempelkan tautan Facebook Reels di bawah ini.</p>
-<input id="facebookUrl" placeholder="Tempel link Facebook Reels">
-<button class="btn" onclick="cekLinkFacebook()">Periksa Tautan</button>
-<p id="facebookStatus"></p>
-</section>
+  <input class="search" id="search" type="search" placeholder="Cari alat yang kamu butuhkan..." oninput="cariAlat()" aria-label="Cari alat">
 
-  <div class="ad">AREA IKLAN<br>Ruang iklan website</div>
+  <h2>Semua Alat</h2>
+  <div class="tools" id="tools">
+    <button class="tool" style="--h:215" data-name="kalkulator hitung" onclick="buka('calcPanel')"><div class="ico">🧮</div><b>Kalkulator</b><span>Hitung angka dengan praktis.</span></button>
+    <button class="tool" style="--h:160" data-name="penghitung kata karakter teks" onclick="buka('wordPanel')"><div class="ico">📝</div><b>Penghitung Kata</b><span>Hitung kata dan karakter teks.</span></button>
+    <button class="tool" style="--h:35" data-name="konversi satuan panjang berat suhu" onclick="buka('unitPanel')"><div class="ico">📏</div><b>Konversi Satuan</b><span>Panjang, berat, dan suhu.</span></button>
+    <button class="tool" style="--h:290" data-name="kompres foto ubah ukuran gambar" onclick="buka('fotoPanel')"><div class="ico">🖼️</div><b>Kompres Foto</b><span>Kecilkan ukuran dan dimensi foto.</span></button>
+  </div>
+  <p class="empty" id="empty">Alat tidak ditemukan. Coba kata kunci lain.</p>
+
+  <section class="panel" id="calcPanel" hidden>
+    <div class="phead"><h2>🧮 Kalkulator</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <input class="calc-d" id="calcDisplay" value="0" readonly aria-label="Layar kalkulator">
+    <div class="keys">
+      <button class="op" onclick="calcClear()">C</button><button class="op" onclick="calcBack()">⌫</button><button class="op" onclick="calcPress('/')">÷</button><button class="op" onclick="calcPress('*')">×</button>
+      <button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button class="op" onclick="calcPress('-')">−</button>
+      <button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button class="op" onclick="calcPress('+')">+</button>
+      <button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button class="eq" onclick="calcEquals()">=</button>
+      <button class="z" onclick="calcPress('0')">0</button><button onclick="calcPress('.')">.</button>
+    </div>
+  </section>
+
+  <section class="panel" id="wordPanel" hidden>
+    <div class="phead"><h2>📝 Penghitung Kata</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <textarea id="wordText" placeholder="Mulai ketik atau tempel teks di sini..." oninput="hitung()"></textarea>
+    <div class="stats">
+      <div class="stat"><strong id="words">0</strong><span>Kata</span></div>
+      <div class="stat"><strong id="chars">0</strong><span>Karakter</span></div>
+      <div class="stat"><strong id="charsNoSpace">0</strong><span>Tanpa spasi</span></div>
+    </div>
+    <p class="note" id="sentences">Jumlah kalimat: 0</p>
+    <div class="row"><button class="btn" onclick="salinTeks()">Salin teks</button><button class="btn alt" onclick="hapusTeks()">Hapus</button></div>
+  </section>
+
+  <section class="panel" id="unitPanel" hidden>
+    <div class="phead"><h2>📏 Konversi Satuan</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <label for="uJenis">Jenis</label>
+    <select id="uJenis" onchange="isiSatuan()"><option value="panjang">Panjang</option><option value="berat">Berat</option><option value="suhu">Suhu</option></select>
+    <label for="uNilai">Nilai</label>
+    <input id="uNilai" type="number" inputmode="decimal" value="1" oninput="konversi()">
+    <div class="two">
+      <div><label for="uDari">Dari</label><select id="uDari" onchange="konversi()"></select></div>
+      <div><label for="uKe">Ke</label><select id="uKe" onchange="konversi()"></select></div>
+    </div>
+    <div class="out"><strong id="uHasil">-</strong><small id="uInfo"></small></div>
+  </section>
+
+  <section class="panel" id="fotoPanel" hidden>
+    <div class="phead"><h2>🖼️ Kompres Foto</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <label for="fFile">Pilih foto</label>
+    <input id="fFile" type="file" accept="image/*">
+    <div class="two">
+      <div><label for="fLebar">Lebar maks. (px, opsional)</label><input id="fLebar" type="number" inputmode="numeric" min="16" placeholder="misal 1080"></div>
+      <div><label for="fQ">Kualitas: <span id="fQv">80</span>%</label><input id="fQ" type="range" min="30" max="100" value="80" oninput="document.getElementById('fQv').textContent=this.value"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="prosesFoto()">Kompres</button></div>
+    <p class="note">Hasil disimpan sebagai JPG. Foto diproses di perangkatmu, tidak diunggah.</p>
+    <div id="fHasil" hidden>
+      <img id="fPrev" alt="Pratinjau hasil kompres">
+      <p class="note" id="fInfo"></p>
+      <a class="btn" id="fDl" href="#" download="foto-kecil.jpg">Unduh hasil</a>
+    </div>
+  </section>
 </main>
-<footer>© 2026 PUSAT ALAT<br>Alat Digital Gratis untuk Semua.</footer>
+
+<footer>© 2026 PUSAT ALAT · Alat Digital Gratis untuk Semua.</footer>
+<div id="toast" role="status"></div>
+
 <script>
+const $=id=>document.getElementById(id);
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 function cariAlat(){
-const q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.tool').forEach(el=>{
-el.style.display=el.dataset.name.includes(q)?'block':'none';
-});
+  const q=$('search').value.toLowerCase().trim();let n=0;
+  document.querySelectorAll('.tool').forEach(el=>{const ok=el.dataset.name.includes(q);el.style.display=ok?'':'none';if(ok)n++});
+  $('empty').style.display=n?'none':'block';
 }
-function bukaKata(){
-document.getElementById('wordPanel').style.display='block';
-document.getElementById('wordPanel').scrollIntoView({behavior:'smooth'});
+function buka(id){
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=true);
+  const p=$(id);p.hidden=false;p.scrollIntoView({behavior:'smooth',block:'start'});
 }
+function tutup(){document.querySelectorAll('.panel').forEach(p=>p.hidden=true);window.scrollTo({top:0,behavior:'smooth'})}
 
-  function bukaKalkulator(){
-document.getElementById('calcPanel').style.display='block';
-document.getElementById('calcPanel').scrollIntoView({behavior:'smooth'});
-  }
-function hitung(){
-const t=document.getElementById('wordText').value;
-const kata=t.trim()?t.trim().split(/\s+/).length:0;
-const kalimat=t.trim()?t.trim().split(/[.!?]+/).filter(x=>x.trim()).length:0;
-document.getElementById('words').textContent=kata;
-document.getElementById('chars').textContent=t.length;
-document.getElementById('charsNoSpace').textContent=t.replace(/\s/g,'').length;
-document.getElementById('sentences').textContent='Jumlah kalimat: '+kalimat;
-}
-function hapusTeks(){
-document.getElementById('wordText').value='';
-hitung();
-}
-function salinTeks(){
-const t=document.getElementById('wordText');
-if(!t.value){alert('Belum ada teks untuk disalin.');return;}
-t.select();
-document.execCommand('copy');
-alert('Teks berhasil disalin!');
-}
-function belumAda(n){
-alert(n+' sedang dalam tahap pengembangan. Nantikan segera!');
-}
-  let calcValue='0';
-let calcNew=true;
-
+/* Kalkulator */
+let calcValue='0',calcNew=true;
+function tampil(){$('calcDisplay').value=calcValue.replace(/\*/g,'×').replace(/\//g,'÷')}
 function calcPress(v){
-  if(calcNew && /[0-9.]/.test(v)){
-    calcValue=v;
-    calcNew=false;
-  }else{
-    calcValue+=v;
-  }
-  document.getElementById('calcDisplay').value=calcValue;
+  if(calcNew&&/[0-9.]/.test(v)){calcValue=v;calcNew=false}
+  else{calcValue+=v;calcNew=false}
+  tampil();
 }
-
-function calcClear(){
-  calcValue='0';
-  calcNew=true;
-  document.getElementById('calcDisplay').value='0';
+function calcClear(){calcValue='0';calcNew=true;tampil()}
+function calcBack(){
+  if(calcNew){return}
+  calcValue=calcValue.slice(0,-1)||'0';
+  if(calcValue==='0')calcNew=true;
+  tampil();
 }
-
 function calcEquals(){
   try{
-    if(!/^[0-9+*/.() -]+$/.test(calcValue)) throw Error();
-    let result=Function('"use strict";return ('+calcValue+')')();
-    if(!Number.isFinite(result)) throw Error();
-    calcValue=String(Number(result.toFixed(8)));
-    document.getElementById('calcDisplay').value=calcValue;
-    calcNew=true;
-  }catch(e){
-    document.getElementById('calcDisplay').value='Error';
-    calcValue='0';
-    calcNew=true;
-  }
-                        }
-function bukaFacebook(){
-  const panel = document.getElementById('facebookPanel');
-  panel.style.display = 'block';
-  panel.scrollIntoView({behavior:'smooth'});
-  }
-
-function cekLinkFacebook(){
-  const url = document.getElementById('facebookUrl').value.trim();
-  const status = document.getElementById('facebookStatus');
-
-  if(!url){
-    status.textContent = 'Tempel tautan Facebook Reels terlebih dahulu.';
-    return;
-  }
-
-  if(!/^https?:\/\/(www\.|m\.|web\.)?facebook\.com\/|^https?:\/\/fb\.watch\//i.test(url)){
-    status.textContent = 'Tautan Facebook belum dikenali.';
-    return;
-  }
-
-  status.textContent = 'Tautan Facebook terdeteksi. Sistem pengunduhan belum diaktifkan.';
+    if(!/^[0-9+*\/.() -]+$/.test(calcValue))throw Error();
+    const r=Function('"use strict";return ('+calcValue+')')();
+    if(!Number.isFinite(r))throw Error();
+    calcValue=String(Number(r.toFixed(8)));calcNew=true;tampil();
+  }catch(e){$('calcDisplay').value='Error';calcValue='0';calcNew=true}
 }
 
+/* Penghitung kata */
+function hitung(){
+  const t=$('wordText').value,s=t.trim();
+  $('words').textContent=s?s.split(/\s+/).length:0;
+  $('chars').textContent=t.length;
+  $('charsNoSpace').textContent=t.replace(/\s/g,'').length;
+  $('sentences').textContent='Jumlah kalimat: '+(s?s.split(/[.!?]+/).filter(x=>x.trim()).length:0);
+}
+function hapusTeks(){$('wordText').value='';hitung()}
+function salinTeks(){
+  const t=$('wordText');
+  if(!t.value){toast('Belum ada teks untuk disalin.');return}
+  if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(()=>toast('Teks berhasil disalin!'),()=>{t.select();document.execCommand('copy');toast('Teks berhasil disalin!')})}
+  else{t.select();document.execCommand('copy');toast('Teks berhasil disalin!')}
+}
+
+/* Konversi satuan */
+const SAT={
+  panjang:{mm:.001,cm:.01,m:1,km:1000,inci:.0254,kaki:.3048,mil:1609.344},
+  berat:{mg:1e-6,g:.001,ons:.1,kg:1,lb:.45359237,ton:1000},
+  suhu:{'°C':1,'°F':1,K:1}
+};
+function isiSatuan(){
+  const k=Object.keys(SAT[$('uJenis').value]);
+  const o=k.map(x=>`<option value="${x}">${x}</option>`).join('');
+  $('uDari').innerHTML=o;$('uKe').innerHTML=o;
+  $('uKe').selectedIndex=Math.min(1,k.length-1);
+  konversi();
+}
+function konversi(){
+  const j=$('uJenis').value,v=parseFloat($('uNilai').value),d=$('uDari').value,k=$('uKe').value;
+  if(isNaN(v)){$('uHasil').textContent='-';$('uInfo').textContent='';return}
+  let r;
+  if(j==='suhu'){
+    let c=d==='°C'?v:d==='°F'?(v-32)*5/9:v-273.15;
+    r=k==='°C'?c:k==='°F'?c*9/5+32:c+273.15;
+  }else r=v*SAT[j][d]/SAT[j][k];
+  const f=Number(r.toPrecision(10)).toLocaleString('id-ID',{maximumFractionDigits:6});
+  $('uHasil').textContent=f+' '+k;
+  $('uInfo').textContent=v.toLocaleString('id-ID')+' '+d+' ='; 
+}
+
+/* Kompres foto */
+let fUrl=null;
+const kb=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB';
+function prosesFoto(){
+  const f=$('fFile').files[0];
+  if(!f){toast('Pilih foto dulu.');return}
+  const src=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{
+    let w=img.naturalWidth,h=img.naturalHeight;
+    const m=parseInt($('fLebar').value)||0;
+    if(m>0&&m<w){h=Math.round(h*m/w);w=m}
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(src);
+    c.toBlob(b=>{
+      if(!b){toast('Gagal memproses foto.');return}
+      if(fUrl)URL.revokeObjectURL(fUrl);
+      fUrl=URL.createObjectURL(b);
+      $('fPrev').src=fUrl;
+      $('fDl').href=fUrl;
+      $('fDl').download=f.name.replace(/\.[^.]+$/,'')+'-kecil.jpg';
+      $('fInfo').textContent=img.naturalWidth+'×'+img.naturalHeight+' → '+w+'×'+h+' px · '+kb(f.size)+' → '+kb(b.size);
+      $('fHasil').hidden=false;
+    },'image/jpeg',$('fQ').value/100);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(src);toast('File tidak bisa dibaca.')};
+  img.src=src;
+}
+isiSatuan();
 </script>
 </body>
 </html>
