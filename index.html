@@ -14,12 +14,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;
-background-image:radial-gradient(60rem 30rem at 50% -10rem,rgba(59,130,246,.22),transparent 70%)}
+background-image:radial-gradient(60rem 30rem at 50% -10rem,rgba(59,130,246,.22),transparent 70%);background-repeat:no-repeat;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(11,20,36,.82);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:21px;background:linear-gradient(135deg,#2563eb,#60a5fa)}
 header b{display:block;font-size:17px;letter-spacing:.06em}
 header small{color:var(--muted);font-size:12px}
-main{max-width:880px;margin:0 auto;padding:8px 18px 32px}
+main{width:100%;flex:1;max-width:880px;margin:0 auto;padding:8px 18px 32px}
 .hero{text-align:center;padding:44px 4px 26px}
 .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--blue2);border:1px solid var(--line);background:var(--card2);padding:6px 12px;border-radius:99px;margin-bottom:16px}
 .hero h1{font-size:clamp(30px,8vw,48px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
