@@ -75,6 +75,13 @@ background:radial-gradient(circle at 35% 35%,hsl(var(--h) 95% 72% / .6),hsl(var(
 animation:naik var(--d) linear var(--w) infinite}
 @keyframes naik{0%{transform:translate(0,0) scale(.8);opacity:0}12%{opacity:.9}50%{transform:translate(36px,-65vh) scale(1)}88%{opacity:.7}100%{transform:translate(-24px,-135vh) scale(1.15);opacity:0}}
 .tool,.panel{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.soon{display:inline-block!important;width:auto;font-size:11px!important;font-weight:700;color:#fbbf24!important;background:rgba(251,191,36,.14);padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin-bottom:6px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:14px;padding:11px 8px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--muted);cursor:pointer}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#vPrev{max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line);margin-top:10px;display:block}
+#vPrev[hidden]{display:none}
+.soonbox{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:16px}
 @media(min-width:720px){.tools{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bg{display:none}}
 </style>
@@ -101,6 +108,7 @@ animation:naik var(--d) linear var(--w) infinite}
     <button class="tool" style="--h:160" data-name="penghitung kata karakter teks" onclick="buka('wordPanel')"><div class="ico">📝</div><b>Penghitung Kata</b><span>Hitung kata dan karakter teks.</span></button>
     <button class="tool" style="--h:35" data-name="konversi satuan panjang berat suhu" onclick="buka('unitPanel')"><div class="ico">📏</div><b>Konversi Satuan</b><span>Panjang, berat, dan suhu.</span></button>
     <button class="tool" style="--h:290" data-name="kompres foto ubah ukuran gambar" onclick="buka('fotoPanel')"><div class="ico">🖼️</div><b>Kompres Foto</b><span>Kecilkan ukuran dan dimensi foto.</span></button>
+    <button class="tool" style="--h:340" data-name="video ai teks gambar jadi video generator" onclick="buka('videoPanel')"><div class="ico">🎬</div><b>Video AI</b><span class="soon">Segera hadir</span><span>Ubah teks atau gambar jadi video.</span></button>
   </div>
   <p class="empty" id="empty">Alat tidak ditemukan. Coba kata kunci lain.</p>
 
@@ -156,6 +164,27 @@ animation:naik var(--d) linear var(--w) infinite}
       <p class="note" id="fInfo"></p>
       <a class="btn" id="fDl" href="#" download="foto-kecil.jpg">Unduh hasil</a>
     </div>
+  </section>
+  <section class="panel" id="videoPanel" hidden>
+    <div class="phead"><h2>🎬 Video AI</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <div class="tabs">
+      <button class="tab on" id="tabT" onclick="modeVideo('teks')">Teks → Video</button>
+      <button class="tab" id="tabG" onclick="modeVideo('gambar')">Gambar → Video</button>
+    </div>
+    <div id="vGambarBox" hidden>
+      <label for="vFile">Gambar awal (maks. 5 MB)</label>
+      <input id="vFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="pratinjauGambar()">
+      <img id="vPrev" alt="Pratinjau gambar" hidden>
+    </div>
+    <label for="vPrompt" id="vLabel">Deskripsikan videonya</label>
+    <textarea id="vPrompt" maxlength="500" oninput="hitungPrompt()"></textarea>
+    <p class="note"><span id="vCount">0</span>/500 karakter</p>
+    <div class="two">
+      <div><label for="vDurasi">Durasi</label><select id="vDurasi"><option>5 detik</option><option>10 detik</option></select></div>
+      <div><label for="vRasio">Rasio</label><select id="vRasio"><option>9:16 (TikTok, Reels)</option><option>16:9 (YouTube)</option><option>1:1 (Kotak)</option></select></div>
+    </div>
+    <div class="row"><button class="btn" onclick="buatVideo()">Buat video</button></div>
+    <div class="soonbox"><b>Segera hadir.</b> Tampilan ini sudah siap, tapi belum tersambung ke layanan video AI, jadi tombol Buat video belum menghasilkan video.</div>
   </section>
 </main>
 
@@ -271,7 +300,30 @@ function prosesFoto(){
   img.onerror=()=>{URL.revokeObjectURL(src);toast('File tidak bisa dibaca.')};
   img.src=src;
 }
-isiSatuan();
+/* Video AI (tampilan saja, belum tersambung ke layanan) */
+let vMode='teks';
+function modeVideo(m){
+  vMode=m;
+  $('tabT').classList.toggle('on',m==='teks');
+  $('tabG').classList.toggle('on',m==='gambar');
+  $('vGambarBox').hidden=m!=='gambar';
+  $('vLabel').textContent=m==='teks'?'Deskripsikan videonya':'Gerakan yang diinginkan (opsional)';
+  $('vPrompt').placeholder=m==='teks'?'Contoh: Seorang anak berlari di pantai saat matahari terbenam, kamera bergerak pelan.':'Contoh: Kamera zoom pelan, daun bergoyang tertiup angin.';
+}
+function hitungPrompt(){$('vCount').textContent=$('vPrompt').value.length}
+function pratinjauGambar(){
+  const f=$('vFile').files[0],p=$('vPrev');
+  if(p.dataset.u){URL.revokeObjectURL(p.dataset.u);p.dataset.u=''}
+  if(!f){p.hidden=true;return}
+  if(f.size>5*1048576){toast('Gambar maksimal 5 MB.');$('vFile').value='';p.hidden=true;return}
+  p.dataset.u=URL.createObjectURL(f);p.src=p.dataset.u;p.hidden=false;
+}
+function buatVideo(){
+  if(vMode==='teks'&&!$('vPrompt').value.trim()){toast('Tulis deskripsi videonya dulu.');return}
+  if(vMode==='gambar'&&!$('vFile').files[0]){toast('Pilih gambar dulu.');return}
+  toast('Fitur ini belum aktif, segera hadir.');
+}
+isiSatuan();modeVideo('teks');
 </script>
 </body>
 </html>
