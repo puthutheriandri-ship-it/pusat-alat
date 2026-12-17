@@ -90,6 +90,17 @@ animation:naik var(--d) linear var(--w) infinite}
 .item b{display:block;font-size:15px}
 .item span{display:block;color:var(--muted);font-size:12.5px}
 
+.featured{grid-column:1/-1}
+.pgrid{display:grid;gap:14px;grid-template-columns:1fr}
+.pcard{background:var(--card2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#1b2c4a}
+.pbody{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody h3{margin:0;font-size:16px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;color:var(--blue2);background:rgba(96,165,250,.12);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.buy{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px;border-radius:12px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;margin-top:auto}
+.buy:active{transform:scale(.98)}
+@media(min-width:560px){.pgrid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bg{display:none}}
 </style>
 </head>
@@ -111,10 +122,18 @@ animation:naik var(--d) linear var(--w) infinite}
 
   <h2>Semua Alat</h2>
   <div class="tools" id="tools">
+    <button class="tool featured" style="--h:25" data-name="produk pilihan shopee rekomendasi afiliasi belanja taplak meja" onclick="buka('produkPanel')"><div class="ico">🛍️</div><b>Produk Pilihan</b><span>Rekomendasi produk Shopee yang kami kurasi.</span></button>
     <button class="tool" style="--h:215" data-name="alat gratis kalkulator hitung penghitung kata karakter teks konversi satuan panjang berat suhu kompres foto ubah ukuran gambar" onclick="buka('gratisPanel')"><div class="ico">🧰</div><b>Alat Gratis</b><span>Kalkulator, penghitung kata, konversi satuan, dan kompres foto.</span></button>
     <button class="tool" style="--h:340" data-name="video ai teks gambar jadi video generator" onclick="buka('videoPanel')"><div class="ico">🎬</div><b>Video AI</b><span class="soon">Segera hadir</span><span>Ubah teks atau gambar jadi video.</span></button>
   </div>
   <p class="empty" id="empty">Alat tidak ditemukan. Coba kata kunci lain.</p>
+
+  <section class="panel" id="produkPanel" hidden>
+    <div class="phead"><h2>🛍️ Produk Pilihan</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
+    <p class="note" style="margin-top:0">Pilihan produk Shopee yang kami kurasi. Ketuk tombol untuk melihat harga dan stok terbaru di Shopee.</p>
+    <div class="pgrid" id="pgrid" style="margin-top:14px"></div>
+    <p class="note">Halaman ini berisi link afiliasi: kami bisa mendapat komisi dari pembelian lewat link tersebut, tanpa biaya tambahan untuk kamu.</p>
+  </section>
 
   <section class="panel" id="gratisPanel" hidden>
     <div class="phead"><h2>🧰 Alat Gratis</h2><button class="btn alt" onclick="tutup()">Tutup</button></div>
@@ -202,7 +221,7 @@ animation:naik var(--d) linear var(--w) infinite}
   </section>
 </main>
 
-<footer>© 2026 PUSAT ALAT · Alat Digital Gratis untuk Semua.</footer>
+<footer>© 2026 PUSAT ALAT · Alat Digital Gratis untuk Semua.<br>Beberapa link di situs ini adalah link afiliasi Shopee.</footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -337,7 +356,24 @@ function buatVideo(){
   if(vMode==='gambar'&&!$('vFile').files[0]){toast('Pilih gambar dulu.');return}
   toast('Fitur ini belum aktif, segera hadir.');
 }
-isiSatuan();modeVideo('teks');
+/* Produk Pilihan: tambah produk baru cukup dengan menambah satu objek di daftar ini */
+const PRODUK=[
+  {nama:'Taplak Meja Tamu Motif Renda Elegan',gambar:'produk-taplak-meja.jpg',fitur:['Anti air & minyak','Motif renda elegan','137×100 cm','137×200 cm'],link:'https://s.shopee.co.id/6q37Kjv2Xr'}
+];
+function tampilProduk(){
+  const g=$('pgrid');
+  PRODUK.forEach(p=>{
+    const c=document.createElement('article');c.className='pcard';
+    const i=new Image();i.src=p.gambar;i.alt=p.nama;i.loading='lazy';
+    const b=document.createElement('div');b.className='pbody';
+    const h=document.createElement('h3');h.textContent=p.nama;
+    const ch=document.createElement('div');ch.className='chips';
+    p.fitur.forEach(f=>{const s=document.createElement('span');s.className='chip';s.textContent=f;ch.appendChild(s)});
+    const a=document.createElement('a');a.className='buy';a.href=p.link;a.target='_blank';a.rel='sponsored noopener noreferrer';a.textContent='Lihat di Shopee';
+    b.append(h,ch,a);c.append(i,b);g.appendChild(c);
+  });
+}
+isiSatuan();modeVideo('teks');tampilProduk();
 </script>
 </body>
 </html>
